@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Library System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-book-open-reader"></i>
+                <span>Lumina</span>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</button>
+                <button class="nav-btn" data-tab="books"><i class="fa-solid fa-book"></i> Books</button>
+                <button class="nav-btn" data-tab="members"><i class="fa-solid fa-users"></i> Members</button>
+                <button class="nav-btn" data-tab="issues"><i class="fa-solid fa-hand-holding-hand"></i> Issue/Return</button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h1>Dashboard</h1>
+                <div class="user-profile">
+                    <span>Admin</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Dashboard Tab -->
+                <section id="dashboard" class="tab-pane active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Books</h3>
+                                <p id="total-books-count">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Members</h3>
+                                <p id="total-members-count">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Books Tab -->
+                <section id="books" class="tab-pane">
+                    <div class="section-header">
+                        <h2>Manage Books</h2>
+                        <button class="btn-primary" onclick="showModal('addBookModal')"><i class="fa-solid fa-plus"></i> Add Book</button>
+                    </div>
+                    <div class="card table-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="books-table-body">
+                                <!-- Data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Members Tab -->
+                <section id="members" class="tab-pane">
+                    <div class="section-header">
+                        <h2>Manage Members</h2>
+                        <button class="btn-primary" onclick="showModal('addMemberModal')"><i class="fa-solid fa-plus"></i> Register Member</button>
+                    </div>
+                    <div class="card table-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                </tr>
+                            </thead>
+                            <tbody id="members-table-body">
+                                <!-- Data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Issues Tab -->
+                <section id="issues" class="tab-pane">
+                    <div class="section-header">
+                        <h2>Issue & Return</h2>
+                        <div class="actions-group">
+                            <button class="btn-primary" onclick="showModal('issueBookModal')"><i class="fa-solid fa-arrow-right-from-bracket"></i> Issue Book</button>
+                            <button class="btn-secondary" onclick="showModal('returnBookModal')"><i class="fa-solid fa-arrow-right-to-bracket"></i> Return Book</button>
+                        </div>
+                    </div>
+                    
+                    <div class="search-section">
+                        <h3>View Member's Issued Books</h3>
+                        <div class="search-box">
+                            <input type="number" id="search-member-id" placeholder="Enter Member ID">
+                            <button class="btn-primary" onclick="searchMemberBooks()"><i class="fa-solid fa-search"></i> Search</button>
+                        </div>
+                    </div>
+
+                    <div class="card table-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Issue ID</th>
+                                    <th>Book</th>
+                                    <th>Issue Date</th>
+                                    <th>Return Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="issues-table-body">
+                                <!-- Data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="addBookModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addBookModal')">&times;</span>
+            <h2>Add New Book</h2>
+            <form id="addBookForm">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="bookTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Author</label>
+                    <input type="text" id="bookAuthor" required>
+                </div>
+                <button type="submit" class="btn-primary w-100">Add Book</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="addMemberModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addMemberModal')">&times;</span>
+            <h2>Register Member</h2>
+            <form id="addMemberForm">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="memberName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="memberEmail" required>
+                </div>
+                <button type="submit" class="btn-primary w-100">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="issueBookModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('issueBookModal')">&times;</span>
+            <h2>Issue Book</h2>
+            <form id="issueBookForm">
+                <div class="form-group">
+                    <label>Book ID</label>
+                    <input type="number" id="issueBookId" required>
+                </div>
+                <div class="form-group">
+                    <label>Member ID</label>
+                    <input type="number" id="issueMemberId" required>
+                </div>
+                <button type="submit" class="btn-primary w-100">Issue</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="returnBookModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('returnBookModal')">&times;</span>
+            <h2>Return Book</h2>
+            <form id="returnBookForm">
+                <div class="form-group">
+                    <label>Issue ID</label>
+                    <input type="number" id="returnIssueId" required>
+                </div>
+                <button type="submit" class="btn-primary w-100">Return</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
