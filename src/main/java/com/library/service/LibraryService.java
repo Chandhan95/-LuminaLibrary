@@ -42,6 +42,9 @@ public class LibraryService {
     }
 
     public Member registerMember(Member member) {
+        memberRepository.findByEmail(member.getEmail()).ifPresent(existing -> {
+            throw new RuntimeException("Email is already registered");
+        });
         return memberRepository.save(member);
     }
 
